@@ -234,7 +234,7 @@ const PLACES = [
     blurb: "No cars, horse carriages, fudge, the Grand Hotel porch.",
     day: "Bike around the island, fudge on Main Street, a drink on the Grand Hotel porch.",
     photos: [["mackinac", "The Grand Hotel's long porch"], ["fortmack", "Fort Mackinac above the harbor"], ["sleepingbear", "Sleeping Bear Dunes on Lake Michigan"]] },
-  { id: "tetons", name: "Grand Teton & Yellowstone", cost: "$$$", best: "June to September (many roads close in winter)",
+  { id: "tetons", name: "Grand Teton & Yellowstone", cost: "$$", best: "June to September (many roads close in winter)",
     baby: "Lots of time in the car; boardwalks are stroller-friendly",
     top: [["Old Faithful", "The geyser that goes off about every 90 minutes"],
       ["Grand Prismatic Spring", "A rainbow-colored hot spring seen from a boardwalk"],
