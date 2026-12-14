@@ -318,13 +318,6 @@ const TRAVEL = [
   { id: "passport", label: "🛂 Passport trip is fine (Canada, etc.)" }
 ];
 
-const BUDGET = [
-  { id: "cheap", label: "💵 Keep it cheap" },
-  { id: "mid", label: "💵💵 Middle of the road" },
-  { id: "splurge", label: "💵💵💵 Let's splurge a little" },
-  { id: "any", label: "🤷 No strong feelings" }
-];
-
 const MUST_HAVES = [
   "🏊 Pool", "🚶 Walkable", "👶 Baby-friendly", "🪑 Easy on the feet", "🍽️ Great food",
   "🌲 Nature", "🏛️ History", "🛍️ Shopping", "🎭 Shows & music", "⛳ Golf", "🎣 Fishing",

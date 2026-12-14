@@ -22,7 +22,7 @@ No server, no account with a form service, free.
 Until step 7, the page runs in **preview mode**: everything works, nothing is saved.
 
 Each submission becomes one row on a `Responses` tab: name, travel personality, top 3 picks,
-every this-or-that, Yes/Maybe/Nah for each place, timing, distance, budget, must-haves and notes.
+every this-or-that, Yes/Maybe/Nah for each place, timing, distance, must-haves and notes.
 If someone sends twice, the later row is their latest answers.
 
 ## Changing questions

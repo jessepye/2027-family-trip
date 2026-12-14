@@ -193,8 +193,8 @@
   <div id="confetti" aria-hidden="true"></div>
 
   <!-- Bump ?v= when config.js or data.js changes, so phones don't keep an old copy. -->
-  <script src="config.js?v=8"></script>
-  <script src="data.js?v=8"></script>
+  <script src="config.js?v=9"></script>
+  <script src="data.js?v=9"></script>
   <script>
   (function () {
     const STORE = "2027-family-trip-v1";
@@ -216,7 +216,7 @@
     };
 
     // ---------- state ----------
-    const fresh = () => ({ step: 0, name: "", pairs: {}, places: {}, rank: [], seasons: [], travel: "", budget: "", must: [], notes: "", submitted: false });
+    const fresh = () => ({ step: 0, name: "", pairs: {}, places: {}, rank: [], seasons: [], travel: "", must: [], notes: "", submitted: false });
     let state;
     try { state = Object.assign(fresh(), JSON.parse(localStorage.getItem(STORE) || "{}")); } catch (e) { state = fresh(); }
     const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} };
@@ -230,7 +230,6 @@
     screens.push({ kind: "rank" });
     screens.push({ kind: "seasons" });
     screens.push({ kind: "travel" });
-    screens.push({ kind: "budget" });
     screens.push({ kind: "must" });
     screens.push({ kind: "notes" });
     screens.push({ kind: "done" });
@@ -407,12 +406,6 @@
         <div class="options">${TRAVEL.map(o => `<button type="button" class="option ${state.travel === o.id ? "on" : ""}" data-single="travel" data-val="${o.id}">${esc(o.label)}</button>`).join("")}</div>
       `,
 
-      budget: () => `
-        <div class="kicker">Budget</div>
-        <h2>What kind of budget feels right?</h2>
-        <p class="lead">For where we stay and what we do.</p>
-        <div class="options">${BUDGET.map(o => `<button type="button" class="option ${state.budget === o.id ? "on" : ""}" data-single="budget" data-val="${o.id}">${esc(o.label)}</button>`).join("")}</div>
-      `,
 
       must: () => `
         <div class="kicker">Must-haves</div>
@@ -505,7 +498,6 @@
       },
       seasons: () => { bindMulti(); setCTA("Next", state.seasons.length > 0); },
       travel: () => { bindSingle(); setCTA(state.travel ? "Next" : null, true); },
-      budget: () => { bindSingle(); setCTA(state.budget ? "Next" : null, true); },
       must: () => { bindMulti(); setCTA(state.must.length ? "Next" : "Skip", true); },
       notes: () => {
         const ta = document.getElementById("notes");
@@ -607,7 +599,6 @@
       PLACES.forEach(pl => { const v = state.places[pl.id]; out[pl.name] = v ? { yes: "Yes!", maybe: "Maybe", nah: "Nah" }[v] : ""; });
       out["When"] = state.seasons.join(", ");
       out["How far"] = label(TRAVEL, state.travel).replace(/^\S+\s/, "");
-      out["Budget"] = label(BUDGET, state.budget).replace(/^\S+\s/, "");
       out["Must-haves"] = state.must.map(x => x.replace(/^\S+\s/, "")).join(", ");
       out["Anything else"] = state.notes;
       return out;
