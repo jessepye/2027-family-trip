@@ -649,7 +649,7 @@
         <div class="card" style="text-align:left">
           <b>Family favorites so far</b>
           <p class="note">${people.length} ${people.length === 1 ? "person has" : "people have"} answered.</p>
-          ${tally.length ? `<ol class="fav">${tally.map(t => `<li><span class="fn">${esc(t.pl.name)}</span><span class="fc">😍 ${t.yes} · 🤔 ${t.maybe} · <b>${t.score} ${t.score === 1 ? "pt" : "pts"}</b></span></li>`).join("")}</ol>` : `<p>No votes yet.</p>`}
+          ${tally.length ? `<ol class="fav">${tally.map(t => `<li><span class="fn">${esc(t.pl.name)}</span><span class="fc">😍 ${t.yes} · 🤔 ${t.maybe}</span></li>`).join("")}</ol>` : `<p>No votes yet.</p>`}
         </div>
         <div class="card" style="text-align:left">
           <b>Who picked what</b>
