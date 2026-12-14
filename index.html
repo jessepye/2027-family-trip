@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>2027 Family Trip 🧳 Where should we go?</title>
+  <meta name="description" content="Help pick our week-long family vacation. Takes about 3 minutes.">
+  <meta property="og:title" content="2027 Family Trip 🧳 Where should we go?">
+  <meta property="og:description" content="Help pick our family vacation. Tap some pictures, takes about 3 minutes.">
+  <meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Maroon%20Bells%20(11553)a.jpg?width=1200">
+  <meta name="theme-color" content="#1f4e5f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1c2b33;
+      --muted: #5b6b73;
+      --paper: #fbf7f0;
+      --card: #ffffff;
+      --brand: #1f4e5f;
+      --accent: #e0703a;
+      --accent-2: #f3c25b;
+      --good: #2e8b57;
+      --line: #e6ddd0;
+      --radius: 18px;
+      --shadow: 0 6px 20px rgba(28, 43, 51, .12);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 19px;
+      line-height: 1.45;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 500px at 10% -10%, #fde6c8 0%, transparent 60%),
+        radial-gradient(900px 500px at 110% 10%, #d6eef0 0%, transparent 55%),
+        var(--paper);
+      min-height: 100vh;
+      -webkit-text-size-adjust: 100%;
+    }
+    h1, h2 { font-family: "Fraunces", Georgia, serif; line-height: 1.15; margin: 0 0 .4em; }
+    h1 { font-size: clamp(2rem, 7vw, 3rem); font-weight: 800; color: var(--brand); }
+    h2 { font-size: clamp(1.5rem, 5.5vw, 2rem); font-weight: 600; }
+    p { margin: 0 0 1em; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 12px 16px 120px; }
+
+    .collage { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: minmax(0,1fr) minmax(0,1fr); gap: 8px; height: min(38vh, 320px); margin: 6px 0 18px; }
+    .collage img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 16px; display: block; box-shadow: var(--shadow); }
+    .collage img:first-child { grid-row: span 2; }
+    /* top bar */
+    .topbar { position: sticky; top: 0; z-index: 5; background: rgba(251,247,240,.92); backdrop-filter: blur(6px);
+      padding: 10px 16px 8px; border-bottom: 1px solid var(--line); }
+    .topbar-inner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+    .back { border: 0; background: none; font-size: 17px; font-weight: 800; color: var(--brand); padding: 8px 4px; cursor: pointer; min-width: 64px; text-align: left; }
+    .back[disabled] { visibility: hidden; }
+    .bar { flex: 1; height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; }
+    .bar > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .35s ease; }
+    .count { font-size: 15px; color: var(--muted); min-width: 52px; text-align: right; }
+
+    .preview { background: #fff3cd; border: 1px solid #f0d58a; color: #6b5200; border-radius: 12px; padding: 8px 12px; font-size: 15px; margin: 12px 0 0; }
+
+    .screen { animation: rise .35s ease both; padding-top: 18px; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 13px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+    .lead { color: var(--muted); }
+
+    /* buttons */
+    .btn { appearance: none; border: 0; border-radius: 999px; background: var(--brand); color: #fff; font: inherit; font-weight: 800;
+      font-size: 20px; padding: 16px 28px; min-height: 56px; cursor: pointer; box-shadow: var(--shadow); transition: transform .12s ease, opacity .2s; }
+    .btn:active { transform: scale(.97); }
+    .btn[disabled] { opacity: .45; cursor: default; }
+    .btn.big { width: 100%; }
+    .btn.ghost { background: #fff; color: var(--brand); border: 2px solid var(--brand); box-shadow: none; }
+    .footer-cta { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      background: linear-gradient(transparent, var(--paper) 30%); z-index: 4; }
+    .footer-cta .inner { max-width: 720px; margin: 0 auto; }
+
+    input[type=text], textarea { width: 100%; font: inherit; font-size: 21px; padding: 14px 16px; border-radius: 14px;
+      border: 2px solid var(--line); background: #fff; color: var(--ink); }
+    input[type=text]:focus, textarea:focus { outline: none; border-color: var(--brand); }
+    textarea { min-height: 150px; resize: vertical; }
+
+    /* this-or-that */
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+    .choice { position: relative; border: 0; padding: 0; background: var(--card); border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow); cursor: pointer; text-align: left; font: inherit; color: inherit; transition: transform .15s ease, box-shadow .15s; outline: 4px solid transparent; }
+    .choice:active { transform: scale(.98); }
+    .choice .img { aspect-ratio: 3 / 4; width: 100%; background: #dfe7ea center/cover no-repeat; display: block; }
+    .choice img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .choice .emoji { aspect-ratio: 3 / 4; display: grid; place-items: center; font-size: 72px; color: #fff; }
+    .choice .label { padding: 12px 12px 14px; font-weight: 800; font-size: 18px; line-height: 1.2; }
+    .choice.picked { outline-color: var(--accent); transform: translateY(-2px); }
+    .choice.picked::after { content: "✓"; position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; border-radius: 50%;
+      background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 22px; box-shadow: var(--shadow); }
+    .credit { font-size: 11.5px; color: var(--muted); margin-top: 6px; line-height: 1.3; word-break: break-word; }
+    .credit a { color: var(--muted); }
+    .both { display: block; width: 100%; margin-top: 14px; }
+    .btn.ghost.picked { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .or { text-align: center; font-family: "Fraunces", serif; font-weight: 800; color: var(--accent); font-size: 20px; margin: 4px 0 -4px; }
+
+    /* place cards */
+    .place { background: var(--card); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); }
+    .place .hero { position: relative; aspect-ratio: 4 / 3; background: #dfe7ea; }
+    .place .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .place .hero .name { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px; color: #fff;
+      background: linear-gradient(transparent, rgba(0,0,0,.7)); font-family: "Fraunces", serif; font-weight: 800; font-size: clamp(1.4rem, 6vw, 2rem); line-height: 1.1; }
+    .place .body { padding: 14px 16px 16px; }
+    .votes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .vote { border: 2px solid var(--line); background: #fff; border-radius: 16px; padding: 12px 6px; font: inherit; font-weight: 800; font-size: 17px; cursor: pointer; min-height: 76px; color: var(--ink); }
+    .vote .e { display: block; font-size: 30px; line-height: 1.1; }
+    .vote.picked.yes { background: #e3f4e9; border-color: var(--good); }
+    .vote.picked.maybe { background: #fff4d6; border-color: #d9a520; }
+    .vote.picked.nah { background: #f6e3e0; border-color: #c0533f; }
+
+    /* chips & options */
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip { border: 2px solid var(--line); background: #fff; border-radius: 999px; padding: 12px 18px; font: inherit; font-weight: 700; font-size: 18px; cursor: pointer; color: var(--ink); }
+    .chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .options { display: grid; gap: 10px; }
+    .option { text-align: left; border: 2px solid var(--line); background: #fff; border-radius: 16px; padding: 16px 18px; font: inherit; font-weight: 700; font-size: 19px; cursor: pointer; color: var(--ink); }
+    .option.on { border-color: var(--brand); background: #e6f0f2; }
+
+    /* ranking */
+    .rank-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .rank-tile { position: relative; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; border: 0; padding: 0; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: var(--shadow); cursor: pointer; font: inherit; text-align: left; color: var(--ink); outline: 4px solid transparent; }
+    .rank-tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+    .rank-tile .t { padding: 8px 10px 10px; font-weight: 800; font-size: 16px; line-height: 1.2; }
+    .rank-tile .badge { position: absolute; top: 8px; left: 8px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+      font-family: "Fraunces", serif; font-weight: 800; font-size: 22px; color: #fff; box-shadow: var(--shadow); }
+    .rank-tile.r1 { outline-color: #d4a017; } .rank-tile.r1 .badge { background: #d4a017; }
+    .rank-tile.r2 { outline-color: #8e9aa3; } .rank-tile.r2 .badge { background: #8e9aa3; }
+    .rank-tile.r3 { outline-color: #b0703f; } .rank-tile.r3 .badge { background: #b0703f; }
+
+    /* result */
+    .result { text-align: center; padding-top: 10px; }
+    .persona { font-size: 86px; line-height: 1; margin: 10px 0; }
+    .card { background: var(--card); border-radius: 22px; padding: 22px 18px; box-shadow: var(--shadow); margin: 16px 0; }
+    .credits-list { font-size: 13px; color: var(--muted); }
+    .credits-list li { margin-bottom: 4px; }
+    details summary { cursor: pointer; color: var(--muted); font-size: 15px; }
+    .err { color: #b3261e; font-weight: 700; }
+
+    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 10; overflow: hidden; }
+    .confetti-bit { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 2px; animation: fall linear forwards; }
+    @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+
+    @media (min-width: 560px) {
+      .rank-grid { grid-template-columns: 1fr 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="topbar" id="topbar" hidden>
+    <div class="topbar-inner">
+      <button class="back" id="back" type="button">‹ Back</button>
+      <div class="bar"><span id="progress"></span></div>
+      <div class="count" id="count"></div>
+    </div>
+  </div>
+  <main class="wrap" id="app" aria-live="polite"></main>
+  <div class="footer-cta" id="cta" hidden><div class="inner"><button class="btn big" id="next" type="button">Next</button></div></div>
+  <div id="confetti" aria-hidden="true"></div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script>
+  (function () {
+    const STORE = "2027-family-trip-v1";
+    const ENDPOINT = (window.SURVEY_ENDPOINT || "").trim();
+    const app = document.getElementById("app");
+    const cta = document.getElementById("cta");
+    const nextBtn = document.getElementById("next");
+    const backBtn = document.getElementById("back");
+    const topbar = document.getElementById("topbar");
+
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const imgUrl = (f, w = 900) => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + "?width=" + w;
+    const pageUrl = f => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replace(/ /g, "_"));
+    const credit = key => {
+      const p = PHOTOS[key];
+      return `<div class="credit">📷 <a href="${pageUrl(p.file)}" target="_blank" rel="noopener">${esc(p.by)}</a>, <a href="${LICENSES[p.license]}" target="_blank" rel="noopener">${esc(p.license)}</a></div>`;
+    };
+
+    // ---------- state ----------
+    const fresh = () => ({ step: 0, name: "", pairs: {}, places: {}, rank: [], seasons: [], travel: "", budget: "", must: [], notes: "", submitted: false });
+    let state;
+    try { state = Object.assign(fresh(), JSON.parse(localStorage.getItem(STORE) || "{}")); } catch (e) { state = fresh(); }
+    const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} };
+
+    // ---------- screens ----------
+    const screens = [];
+    screens.push({ kind: "welcome" });
+    PAIRS.forEach(p => screens.push({ kind: "pair", pair: p }));
+    screens.push({ kind: "placesIntro" });
+    PLACES.forEach((pl, i) => screens.push({ kind: "place", place: pl, i }));
+    screens.push({ kind: "rank" });
+    screens.push({ kind: "seasons" });
+    screens.push({ kind: "travel" });
+    screens.push({ kind: "budget" });
+    screens.push({ kind: "must" });
+    screens.push({ kind: "notes" });
+    screens.push({ kind: "done" });
+    const LAST_Q = screens.length - 2;
+
+    if (state.step >= screens.length) state.step = 0;
+    // Preview helper: add #step-12 to the address to jump straight to a screen.
+    const jump = /^#step-(\d+)$/.exec(location.hash);
+    if (jump) { state.step = Math.min(screens.length - 1, +jump[1]); history.replaceState(null, "", location.pathname + location.search); }
+
+    function go(n) {
+      state.step = Math.max(0, Math.min(screens.length - 1, n));
+      save();
+      render();
+      window.scrollTo(0, 0);
+    }
+    const advance = (delay = 380) => setTimeout(() => go(state.step + 1), delay);
+
+    backBtn.onclick = () => go(state.step - 1);
+
+    function setCTA(label, enabled, onClick) {
+      if (!label) { cta.hidden = true; return; }
+      cta.hidden = false;
+      nextBtn.textContent = label;
+      nextBtn.disabled = !enabled;
+      nextBtn.onclick = onClick || (() => go(state.step + 1));
+    }
+
+    function render() {
+      const s = screens[state.step];
+      const showBar = s.kind !== "welcome" && s.kind !== "done";
+      topbar.hidden = !showBar;
+      if (showBar) {
+        const pct = Math.round((state.step / LAST_Q) * 100);
+        document.getElementById("progress").style.width = pct + "%";
+        document.getElementById("count").textContent = pct + "%";
+        backBtn.disabled = state.step === 0;
+      }
+      const banner = !ENDPOINT ? `<div class="preview">👀 Preview mode: answers aren't being saved yet.</div>` : "";
+      app.innerHTML = banner + `<section class="screen">${VIEWS[s.kind](s)}</section>`;
+      if (HOOKS[s.kind]) HOOKS[s.kind](s);
+    }
+
+    // ---------- views ----------
+    const VIEWS = {
+      welcome: () => `
+        <div class="collage">
+          <img src="${imgUrl(PHOTOS.maroon.file, 700)}" alt="Mountain lake">
+          <img src="${imgUrl(PHOTOS.chicago.file, 500)}" alt="City river cruise">
+          <img src="${imgUrl(PHOTOS.beach.file, 500)}" alt="Beach">
+        </div>
+        <div class="kicker">2027 family trip · help us pick!</div>
+        <h1>Where should we go? 🧳</h1>
+        <p class="lead">We're planning a week away together as a family. Tap through some pictures and tell us what sounds fun. There are no wrong answers!</p>
+        <p class="lead">⏱️ About 3 minutes. You can go back and change anything.</p>
+        <label for="name"><b>First, what's your name?</b></label>
+        <div style="height:8px"></div>
+        <input id="name" type="text" autocomplete="given-name" placeholder="Your name" value="${esc(state.name)}">
+        ${state.submitted ? `<p class="lead" style="margin-top:14px">✅ You've already sent your answers. Going through again will send an updated set.</p>` : ""}
+      `,
+
+      pair: ({ pair }) => {
+        const pick = state.pairs[pair.id];
+        const side = (key, opt) => {
+          const visual = opt.photo
+            ? `<span class="img"><img src="${imgUrl(PHOTOS[opt.photo].file, 700)}" alt="${esc(opt.label)}" loading="eager"></span>`
+            : `<span class="emoji" style="background:${opt.tint}">${opt.emoji}</span>`;
+          return `<div>
+            <button type="button" class="choice ${pick === key ? "picked" : ""}" data-pick="${key}">${visual}<div class="label">${esc(opt.label)}</div></button>
+            ${opt.photo ? credit(opt.photo) : ""}
+          </div>`;
+        };
+        return `
+          <div class="kicker">This or that</div>
+          <h2>${esc(pair.q)}</h2>
+          <div class="pair">${side("a", pair.a)}${side("b", pair.b)}</div>
+          <button type="button" class="btn ghost both ${pick === "both" ? "picked" : ""}" data-pick="both">${pick === "both" ? "✓ " : ""}I like both the same</button>
+        `;
+      },
+
+      placesIntro: () => `
+        <div class="kicker">Round two</div>
+        <h1>Would you go? 🗺️</h1>
+        <p class="lead">Next you'll see ${PLACES.length} places we've talked about. For each one, just tap:</p>
+        <div class="card" style="text-align:left">
+          <p>😍 <b>Yes!</b> I'd be excited</p>
+          <p>🤔 <b>Maybe</b> could be fine</p>
+          <p style="margin:0">🙅 <b>Nah</b> not for me</p>
+        </div>
+        <p class="lead">Go with your gut. We'll sort out the details later.</p>
+      `,
+
+      place: ({ place, i }) => {
+        const v = state.places[place.id];
+        const btn = (val, e, txt) => `<button type="button" class="vote ${val} ${v === val ? "picked" : ""}" data-vote="${val}"><span class="e">${e}</span>${txt}</button>`;
+        return `
+          <div class="kicker">Place ${i + 1} of ${PLACES.length}</div>
+          <div class="place">
+            <div class="hero"><img src="${imgUrl(PHOTOS[place.photo].file)}" alt="${esc(place.name)}"><div class="name">${esc(place.name)}</div></div>
+            <div class="body">
+              <div>${esc(place.blurb)}</div>
+              <div class="votes">${btn("yes", "😍", "Yes!")}${btn("maybe", "🤔", "Maybe")}${btn("nah", "🙅", "Nah")}</div>
+            </div>
+          </div>
+          ${credit(place.photo)}
+        `;
+      },
+
+      rank: () => {
+        const cands = rankCandidates();
+        if (!cands.length) {
+          return `<div class="kicker">Your favorites</div><h2>No favorites yet? That's OK!</h2>
+            <p class="lead">None of those places grabbed you. Tell us what you'd love instead on the last page.</p>`;
+        }
+        const tiles = cands.map(pl => {
+          const r = state.rank.indexOf(pl.id) + 1;
+          return `<button type="button" class="rank-tile ${r ? "r" + r : ""}" data-rank="${pl.id}">
+            ${r ? `<span class="badge">${r}</span>` : ""}
+            <img src="${imgUrl(PHOTOS[pl.photo].file, 500)}" alt="">
+            <div class="t">${esc(pl.name)}</div></button>`;
+        }).join("");
+        return `<div class="kicker">Your favorites</div>
+          <h2>Pick your top 3, in order 🥇🥈🥉</h2>
+          <p class="lead">Tap your favorite first, then your second, then third. Tap again to undo.</p>
+          <div class="rank-grid">${tiles}</div>`;
+      },
+
+      seasons: () => `
+        <div class="kicker">Timing</div>
+        <h2>When could you go? 📅</h2>
+        <p class="lead">Pick all that work.</p>
+        <div class="chips">${SEASONS.map(x => `<button type="button" class="chip ${state.seasons.includes(x) ? "on" : ""}" data-multi="seasons" data-val="${esc(x)}">${esc(x)}</button>`).join("")}</div>
+      `,
+
+      travel: () => `
+        <div class="kicker">Getting there</div>
+        <h2>How far are you up for traveling?</h2>
+        <div class="options">${TRAVEL.map(o => `<button type="button" class="option ${state.travel === o.id ? "on" : ""}" data-single="travel" data-val="${o.id}">${esc(o.label)}</button>`).join("")}</div>
+      `,
+
+      budget: () => `
+        <div class="kicker">Budget</div>
+        <h2>What kind of budget feels right?</h2>
+        <p class="lead">For where we stay and what we do.</p>
+        <div class="options">${BUDGET.map(o => `<button type="button" class="option ${state.budget === o.id ? "on" : ""}" data-single="budget" data-val="${o.id}">${esc(o.label)}</button>`).join("")}</div>
+      `,
+
+      must: () => `
+        <div class="kicker">Must-haves</div>
+        <h2>What would make it a great trip for you? ✨</h2>
+        <p class="lead">Pick as many as you like.</p>
+        <div class="chips">${MUST_HAVES.map(x => `<button type="button" class="chip ${state.must.includes(x) ? "on" : ""}" data-multi="must" data-val="${esc(x)}">${esc(x)}</button>`).join("")}</div>
+      `,
+
+      notes: () => `
+        <div class="kicker">Last one!</div>
+        <h2>Anything else? 💬</h2>
+        <p class="lead">A place we missed, something you'd love to do, or anything that's a hard no. Totally optional.</p>
+        <textarea id="notes" placeholder="Type here…">${esc(state.notes)}</textarea>
+        <p id="sendErr" class="err" hidden></p>
+      `,
+
+      done: () => {
+        const p = persona();
+        const top = state.rank.map(id => PLACES.find(pl => pl.id === id)).filter(Boolean);
+        return `<div class="result">
+          <div class="kicker">${ENDPOINT ? "Sent! Thank you" : "All done (preview)"}${state.name ? ", " + esc(state.name) : ""} 🎉</div>
+          <div class="persona">${p.emoji}</div>
+          <h1>${esc(p.title)}</h1>
+          <p class="lead">${esc(p.text)}</p>
+          ${top.length ? `<div class="card"><b>Your top picks</b><p style="margin:.4em 0 0">${top.map((pl, i) => ["🥇", "🥈", "🥉"][i] + " " + esc(pl.name)).join("<br>")}</p></div>` : ""}
+          <p class="lead">Jesse will share what everyone picked. Want to change something?</p>
+          <button type="button" class="btn ghost" id="redo">Change my answers</button>
+          <div style="height:28px"></div>
+          <details><summary>Photo credits</summary>
+            <ul class="credits-list" style="text-align:left">${Object.keys(PHOTOS).map(k => {
+              const ph = PHOTOS[k];
+              return `<li><a href="${pageUrl(ph.file)}" target="_blank" rel="noopener">${esc(ph.file.replace(/\.(jpe?g|png)$/i, ""))}</a> by ${esc(ph.by)}, <a href="${LICENSES[ph.license]}" target="_blank" rel="noopener">${esc(ph.license)}</a>, via Wikimedia Commons</li>`;
+            }).join("")}</ul>
+          </details>
+        </div>`;
+      }
+    };
+
+    // ---------- behavior ----------
+    const HOOKS = {
+      welcome: () => {
+        const input = document.getElementById("name");
+        const update = () => { state.name = input.value.trim(); save(); nextBtn.disabled = !state.name; };
+        input.addEventListener("input", update);
+        input.addEventListener("keydown", e => { if (e.key === "Enter" && state.name) go(1); });
+        setCTA(state.submitted ? "Go through again" : "Let's go! →", !!state.name);
+      },
+      pair: ({ pair }) => {
+        app.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => {
+          state.pairs[pair.id] = b.dataset.pick; save();
+          app.querySelectorAll("[data-pick]").forEach(x => x.classList.toggle("picked", x === b));
+          advance();
+        });
+        setCTA(state.pairs[pair.id] ? "Next" : null, true);
+      },
+      placesIntro: () => setCTA("Show me the places →", true),
+      place: ({ place }) => {
+        app.querySelectorAll("[data-vote]").forEach(b => b.onclick = () => {
+          state.places[place.id] = b.dataset.vote; save();
+          app.querySelectorAll("[data-vote]").forEach(x => x.classList.toggle("picked", x === b));
+          advance(320);
+        });
+        setCTA(state.places[place.id] ? "Next" : null, true);
+      },
+      rank: () => {
+        const valid = new Set(rankCandidates().map(p => p.id));
+        state.rank = state.rank.filter(id => valid.has(id));
+        app.querySelectorAll("[data-rank]").forEach(b => b.onclick = () => {
+          const id = b.dataset.rank;
+          if (state.rank.includes(id)) state.rank = state.rank.filter(x => x !== id);
+          else if (state.rank.length < 3) state.rank.push(id);
+          save(); render();
+        });
+        const need = Math.min(3, valid.size);
+        setCTA(state.rank.length >= need ? "Next" : `Pick ${need - state.rank.length} more`, state.rank.length >= need);
+      },
+      seasons: () => { bindMulti(); setCTA("Next", state.seasons.length > 0); },
+      travel: () => { bindSingle(); setCTA(state.travel ? "Next" : null, true); },
+      budget: () => { bindSingle(); setCTA(state.budget ? "Next" : null, true); },
+      must: () => { bindMulti(); setCTA(state.must.length ? "Next" : "Skip", true); },
+      notes: () => {
+        const ta = document.getElementById("notes");
+        ta.addEventListener("input", () => { state.notes = ta.value; save(); });
+        setCTA(ENDPOINT ? "Send my answers 🚀" : "Finish (preview) 🚀", true, submit);
+      },
+      done: () => {
+        setCTA(null);
+        document.getElementById("redo").onclick = () => go(1);
+        confetti();
+      }
+    };
+
+    function bindMulti() {
+      app.querySelectorAll("[data-multi]").forEach(b => b.onclick = () => {
+        const key = b.dataset.multi, val = b.dataset.val;
+        let arr = state[key];
+        if (key === "seasons" && val === "Anytime works") arr = arr.includes(val) ? [] : [val];
+        else {
+          arr = arr.filter(x => x !== "Anytime works");
+          arr = arr.includes(val) ? arr.filter(x => x !== val) : arr.concat(val);
+        }
+        state[key] = arr; save(); render();
+      });
+    }
+    function bindSingle() {
+      app.querySelectorAll("[data-single]").forEach(b => b.onclick = () => {
+        state[b.dataset.single] = b.dataset.val; save();
+        app.querySelectorAll("[data-single]").forEach(x => x.classList.toggle("on", x === b));
+        advance();
+      });
+    }
+
+    function rankCandidates() {
+      const yes = PLACES.filter(p => state.places[p.id] === "yes");
+      if (yes.length >= 3) return yes;
+      return yes.concat(PLACES.filter(p => state.places[p.id] === "maybe"));
+    }
+
+    // ---------- fun result ----------
+    function persona() {
+      const s = { nature: 0, beach: 0, culture: 0, chill: 0, food: 0 };
+      const W = {
+        mountains_vs_beach: [{ nature: 2 }, { beach: 2 }],
+        city_vs_smalltown: [{ culture: 2 }, { nature: 1, chill: 1 }],
+        culture_vs_chill: [{ culture: 2 }, { chill: 2 }],
+        hike_vs_scenic: [{ nature: 2 }, { chill: 1, nature: 1 }],
+        fancy_vs_casual: [{ food: 2 }, { chill: 1 }],
+        house_vs_resort: [{ chill: 0.5 }, { chill: 1 }],
+        planned_vs_winging: [{ culture: 1 }, { chill: 1 }],
+        warm_vs_cool: [{ beach: 1 }, { nature: 1 }]
+      };
+      Object.entries(W).forEach(([id, [a, b]]) => {
+        const v = state.pairs[id];
+        const add = (o, m) => Object.entries(o).forEach(([k, n]) => s[k] += n * m);
+        if (v === "a") add(a, 1); else if (v === "b") add(b, 1); else if (v === "both") { add(a, .5); add(b, .5); }
+      });
+      const sorted = Object.entries(s).sort((x, y) => y[1] - x[1]);
+      const P = {
+        nature: { emoji: "🥾", title: "The Trailblazer", text: "Fresh air, big views and a good trail. You'd be first out the door every morning." },
+        beach: { emoji: "🏖️", title: "The Beach Bum", text: "Sand, sun and a cold drink. Vacation means the water is in view." },
+        culture: { emoji: "🏛️", title: "The Culture Vulture", text: "Museums, history and city streets. You want to come home knowing something new." },
+        chill: { emoji: "🛋️", title: "The Professional Relaxer", text: "No alarms, no rush. A week of slow mornings sounds perfect to you." },
+        food: { emoji: "🍷", title: "The Foodie", text: "The trip is planned around dinner reservations, and honestly, fair." }
+      };
+      if (!sorted[0][1] || sorted[0][1] === sorted[1][1]) {
+        return { emoji: "🧭", title: "The Easygoing Explorer", text: "A little of everything works for you. You're the glue that keeps a family trip happy." };
+      }
+      return P[sorted[0][0]];
+    }
+
+    function confetti() {
+      const box = document.getElementById("confetti");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const colors = ["#e0703a", "#f3c25b", "#1f4e5f", "#2e8b57", "#6b5b95", "#d6eef0"];
+      for (let i = 0; i < 90; i++) {
+        const d = document.createElement("div");
+        d.className = "confetti-bit";
+        d.style.left = Math.random() * 100 + "vw";
+        d.style.background = colors[i % colors.length];
+        d.style.animationDuration = 2.2 + Math.random() * 2 + "s";
+        d.style.animationDelay = Math.random() * .6 + "s";
+        box.appendChild(d);
+      }
+      setTimeout(() => (box.innerHTML = ""), 5200);
+    }
+
+    // ---------- submit ----------
+    function buildPayload() {
+      const label = (list, id) => (list.find(o => o.id === id) || {}).label || "";
+      const out = { name: state.name };
+      const p = persona();
+      out["Travel personality"] = p.title;
+      [0, 1, 2].forEach(i => { const pl = PLACES.find(x => x.id === state.rank[i]); out["Pick #" + (i + 1)] = pl ? pl.name : ""; });
+      PAIRS.forEach(pr => {
+        const v = state.pairs[pr.id];
+        out[pr.a.label + " vs " + pr.b.label] = v === "a" ? pr.a.label : v === "b" ? pr.b.label : v === "both" ? "Both" : "";
+      });
+      PLACES.forEach(pl => { const v = state.places[pl.id]; out[pl.name] = v ? { yes: "Yes!", maybe: "Maybe", nah: "Nah" }[v] : ""; });
+      out["When"] = state.seasons.join(", ");
+      out["How far"] = label(TRAVEL, state.travel).replace(/^\S+\s/, "");
+      out["Budget"] = label(BUDGET, state.budget).replace(/^\S+\s/, "");
+      out["Must-haves"] = state.must.map(x => x.replace(/^\S+\s/, "")).join(", ");
+      out["Anything else"] = state.notes;
+      return out;
+    }
+
+    let sending = false;
+    async function submit() {
+      if (sending) return;
+      const err = document.getElementById("sendErr");
+      if (!ENDPOINT) { state.submitted = true; return go(state.step + 1); }
+      sending = true; nextBtn.disabled = true; nextBtn.textContent = "Sending…";
+      try {
+        await fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(buildPayload()) });
+        state.submitted = true; sending = false;
+        go(state.step + 1);
+      } catch (e) {
+        sending = false;
+        err.hidden = false;
+        err.textContent = "Hmm, that didn't send. Check your internet connection and tap Send again.";
+        setCTA("Try sending again", true, submit);
+      }
+    }
+
+    window.addEventListener("hashchange", () => {
+      const j = /^#step-(\d+)$/.exec(location.hash);
+      if (j) { go(+j[1]); history.replaceState(null, "", location.pathname + location.search); }
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>
