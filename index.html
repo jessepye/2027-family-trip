@@ -126,6 +126,14 @@
     .prompt { background: #f4efe6; border-radius: 14px; padding: 10px 14px; margin-top: 12px; }
     .prompt .q { font-size: 13px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
     .prompt .a { font-family: "Fraunces", serif; font-weight: 700; font-size: 19px; line-height: 1.3; margin-top: 2px; }
+    .phead { display: grid; grid-template-columns: 1fr 132px; gap: 12px; align-items: center; }
+    .minimap { width: 132px; height: auto; display: block; border-radius: 12px; background: #e9f3f6; }
+    .minimap .nb { fill: #f3efe7; stroke: #d6cfc2; stroke-width: 1; }
+    .minimap .us { fill: #fff; stroke: #9fb3b8; stroke-width: 1.4; }
+    .minimap .st { fill: none; stroke: #e3e9eb; stroke-width: 1; }
+    .minimap .lk { fill: #e9f3f6; stroke: #9fb3b8; stroke-width: .8; }
+    .minimap .ring { fill: #e4572e; opacity: .22; }
+    .minimap .pin { fill: #e4572e; stroke: #fff; stroke-width: 3; }
     .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .fact { background: #eef3f4; border-radius: 999px; padding: 6px 12px; font-size: 15px; font-weight: 700; }
     .fact .dim { opacity: .28; }
@@ -202,8 +210,9 @@
   <div id="confetti" aria-hidden="true"></div>
 
   <!-- Bump ?v= when config.js or data.js changes, so phones don't keep an old copy. -->
-  <script src="config.js?v=12"></script>
-  <script src="data.js?v=12"></script>
+  <script src="config.js?v=13"></script>
+  <script src="data.js?v=13"></script>
+  <script src="map.js?v=13"></script>
   <script>
   (function () {
     const STORE = "2027-family-trip-v1";
@@ -294,6 +303,11 @@
       nextBtn.onclick = onClick || (() => go(state.step + 1));
     }
 
+    const miniMap = (id) => {
+      const M = window.MAP, pins = M && M.pins[id];
+      if (!pins) return "";
+      return `<svg class="minimap" viewBox="0 0 ${M.w} ${M.h}" role="img" aria-label="Map showing where it is"><path class="nb" d="${M.near}"/><path class="us" d="${M.us}"/><path class="st" d="${M.states}"/><path class="lk" d="${M.lakes}"/>${pins.map(([x, y]) => `<circle class="ring" cx="${x}" cy="${y}" r="20"/>`).join("")}${pins.map(([x, y]) => `<circle class="pin" cx="${x}" cy="${y}" r="9"/>`).join("")}</svg>`;
+    };
     const api = (params) => ENDPOINT + (ENDPOINT.includes("?") ? "&" : "?") + new URLSearchParams(params);
 
     function render() {
@@ -372,8 +386,10 @@
             </div>
             <div class="dots">${place.photos.map((_, n) => `<span class="${n ? "" : "on"}"></span>`).join("")}</div>
             <div class="body">
-              <h2 class="pname">${esc(place.name)}</h2>
-              <div>${esc(place.blurb)}</div>
+              <div class="phead">
+                <div><h2 class="pname">${esc(place.name)}</h2><div>${esc(place.blurb)}</div></div>
+                ${miniMap(place.id)}
+              </div>
               <div class="facts"><span class="fact">💵 ${place.cost}<span class="dim">${"$".repeat(3 - place.cost.length)}</span></span><span class="fact">📅 Best: ${esc(place.best)}</span></div>
               <div class="prompt"><div class="q">Perfect day here</div><div class="a">${esc(place.day)}</div></div>
               <div class="tops"><div class="q">Top spots</div><ul>${place.top.map(([n, d]) => `<li><b>${esc(n)}</b>${esc(d)}</li>`).join("")}</ul></div>
