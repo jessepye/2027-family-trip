@@ -163,6 +163,15 @@
 
     /* result */
     .result { text-align: center; padding-top: 10px; }
+    .note { color: var(--muted); font-size: 15px; margin: 4px 0 8px; }
+    .fav { margin: 6px 0 0; padding-left: 22px; }
+    .fav li { margin: 6px 0; }
+    .fav .fn { font-weight: 700; display: block; }
+    .fav .fc { color: var(--muted); font-size: 15px; }
+    .who { padding: 10px 0; border-top: 1px solid var(--line); }
+    .who:first-of-type { border-top: 0; }
+    .who .wn { font-weight: 800; }
+    .who .wp { font-weight: 600; color: var(--muted); }
     .persona { font-size: 86px; line-height: 1; margin: 10px 0; }
     .card { background: var(--card); border-radius: 22px; padding: 22px 18px; box-shadow: var(--shadow); margin: 16px 0; }
     .credits-list { font-size: 13px; color: var(--muted); }
@@ -284,6 +293,8 @@
       nextBtn.disabled = !enabled;
       nextBtn.onclick = onClick || (() => go(state.step + 1));
     }
+
+    const api = (params) => ENDPOINT + (ENDPOINT.includes("?") ? "&" : "?") + new URLSearchParams(params);
 
     function render() {
       const s = screens[state.step];
@@ -431,7 +442,8 @@
           <h1>${esc(p.title)}</h1>
           <p class="lead">${esc(p.text)}</p>
           ${top.length ? `<div class="card"><b>Your top picks</b><p style="margin:.4em 0 0">${top.map((pl, i) => ["🥇", "🥈", "🥉"][i] + " " + esc(pl.name)).join("<br>")}</p></div>` : ""}
-          <p class="lead">Jesse will share what everyone picked. Want to change something?</p>
+          ${ENDPOINT ? `<div id="results"><p class="lead">Loading everyone's picks…</p></div>` : `<p class="lead">Once the survey is connected, everyone's picks show up here after they send their answers.</p>`}
+          <p class="lead">Want to change something?</p>
           <button type="button" class="btn ghost" id="redo">Change my answers</button>
           <div style="height:28px"></div>
           <details><summary>Photo credits</summary>
@@ -507,6 +519,7 @@
       done: () => {
         setCTA(null);
         document.getElementById("redo").onclick = () => go(1);
+        if (ENDPOINT) loadResults();
         confetti();
       }
     };
@@ -583,6 +596,43 @@
         box.appendChild(d);
       }
       setTimeout(() => (box.innerHTML = ""), 5200);
+    }
+
+    // ---------- results (shown after sending) ----------
+    async function loadResults() {
+      const box = document.getElementById("results");
+      if (!box) return;
+      let r;
+      try { r = await (await fetch(api({ action: "results" }))).json(); }
+      catch (e) { box.innerHTML = `<p class="lead">Couldn't load everyone's picks just now. Try again in a bit.</p>`; return; }
+      if (!r.ok) {
+        box.innerHTML = `<p class="lead">Couldn't load everyone's picks just now.</p>`; return;
+      }
+      const people = r.people || [];
+      const VAL = { "Yes!": "yes", "Maybe": "maybe", "Nah": "nah" };
+      const tally = PLACES.map(pl => {
+        const t = { pl, yes: 0, maybe: 0 };
+        people.forEach(pp => { const v = VAL[pp[pl.name]]; if (v === "yes") t.yes++; else if (v === "maybe") t.maybe++; });
+        // Each person's #1 pick counts extra.
+        t.firsts = people.filter(pp => pp["Pick #1"] === pl.name).length;
+        t.score = t.yes * 2 + t.maybe + t.firsts * 2;
+        return t;
+      }).filter(t => t.score > 0).sort((a, b) => b.score - a.score).slice(0, 5);
+      const medals = ["🥇", "🥈", "🥉"];
+      box.innerHTML = `
+        <div class="card" style="text-align:left">
+          <b>Family favorites so far</b>
+          <p class="note">${people.length} ${people.length === 1 ? "person has" : "people have"} answered.</p>
+          ${tally.length ? `<ol class="fav">${tally.map(t => `<li><span class="fn">${esc(t.pl.name)}</span><span class="fc">😍 ${t.yes} · 🤔 ${t.maybe}</span></li>`).join("")}</ol>` : `<p>No votes yet.</p>`}
+        </div>
+        <div class="card" style="text-align:left">
+          <b>Who picked what</b>
+          ${people.map(pp => {
+            const picks = [1, 2, 3].map(i => pp["Pick #" + i]).filter(Boolean);
+            return `<div class="who"><div class="wn">${esc(pp.name)}${pp["Travel personality"] ? ` <span class="wp">· ${esc(pp["Travel personality"])}</span>` : ""}</div>
+              <div>${picks.length ? picks.map((n, i) => medals[i] + " " + esc(n)).join("<br>") : "No top picks"}</div></div>`;
+          }).join("")}
+        </div>`;
     }
 
     // ---------- submit ----------

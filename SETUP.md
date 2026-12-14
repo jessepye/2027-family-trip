@@ -25,6 +25,16 @@ Each submission becomes one row on a `Responses` tab: name, travel personality, 
 every this-or-that, Yes/Maybe/Nah for each place, timing, distance, must-haves and notes.
 If someone sends twice, the later row is their latest answers.
 
+## Results page
+
+After someone sends their answers, the last screen shows everyone's picks so far: the family's top
+places with Yes/Maybe counts, and each person's travel personality and top 3. It's read from the same
+Apps Script, so it works as soon as the Sheet is connected. People only see it after they send, so
+their own votes aren't swayed. The "Anything else" notes stay in the Sheet and never show there.
+
+The page is public, so anyone who has the link and finishes the survey could see first names and picks.
+Nothing more personal than that is shown.
+
 ## Changing questions
 
 Questions, places and photos live in [`data.js`](data.js). New questions show up as new columns automatically.
@@ -53,6 +63,6 @@ Then open http://localhost:8000/ on your computer. To try it on your phone, use 
 
 Things worth checking:
 - Go through it once start to finish on a phone, including Back and "Change my answers".
-- Add `#step-27` to the address to jump straight to a screen (27 is the top-3 ranking, 33 is the result).
+- Add `#step-33` to the address to jump straight to a screen (33 is the top-3 ranking, 38 is the result).
 - Once the Sheet is set up, paste the `/exec` URL into `config.js` locally and submit a test answer. A row should appear in the Sheet within a few seconds. Delete the test row before you send the link out.
 - Answers in progress are kept in the browser. To start over, clear site data or use a private window.
