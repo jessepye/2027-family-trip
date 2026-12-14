@@ -196,7 +196,9 @@
     const topbar = document.getElementById("topbar");
 
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    const imgUrl = (f, w = 900) => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + "?width=" + w;
+    // Photos are saved in photos/<key>.jpg (see tools/fetch-photos.sh), so we don't depend on hotlinking.
+    const KEY_FOR = Object.fromEntries(Object.entries(PHOTOS).map(([k, p]) => [p.file, k]));
+    const imgUrl = f => "photos/" + KEY_FOR[f] + ".jpg";
     const pageUrl = f => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replace(/ /g, "_"));
     const credit = key => {
       const p = PHOTOS[key];

@@ -32,8 +32,12 @@ If you edit `apps-script.gs` later, use **Deploy → Manage deployments → Edit
 
 ## Photos
 
-All photos are hotlinked from Wikimedia Commons under CC BY / CC BY-SA / public domain,
+All photos come from Wikimedia Commons under CC BY / CC BY-SA / CC0 / public domain licenses,
 credited under each picture and in the "Photo credits" list on the last screen.
+
+They're saved in `photos/` so the page doesn't depend on hotlinking. To add a photo, add it to
+`PHOTOS` in `data.js` and to `photos.json`, push to main, and the "Fetch photos" GitHub Action
+downloads it into `photos/<key>.jpg`.
 
 ## Test it before publishing
 
