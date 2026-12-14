@@ -239,17 +239,44 @@
     if (state.step >= screens.length) state.step = 0;
     // Preview helper: add #step-12 to the address to jump straight to a screen.
     const jump = /^#step-(\d+)$/.exec(location.hash);
-    if (jump) { state.step = Math.min(screens.length - 1, +jump[1]); history.replaceState(null, "", location.pathname + location.search); }
+    if (jump) state.step = Math.min(screens.length - 1, +jump[1]);
 
-    function go(n) {
-      state.step = Math.max(0, Math.min(screens.length - 1, n));
+    // Browser history: one history entry per screen, so the phone's back button
+    // goes to the previous question instead of leaving the site.
+    const here = () => location.pathname + location.search;
+    const clamp = n => Math.max(0, Math.min(screens.length - 1, n));
+    if (!jump && history.state && typeof history.state.step === "number") {
+      // A refresh: the browser kept our entries, so stay on the screen this entry is for.
+      state.step = clamp(history.state.step);
+    } else {
+      // A fresh visit (maybe coming back to finish later): rebuild one entry per screen
+      // up to where they left off, so back still steps through the questions.
+      history.replaceState({ step: 0 }, "", here());
+      for (let k = 1; k <= state.step; k++) history.pushState({ step: k }, "", here());
+    }
+
+    function show(n) {
+      state.step = clamp(n);
       save();
       render();
       window.scrollTo(0, 0);
     }
+    function go(n) {
+      n = clamp(n);
+      if (n === state.step) return show(n);
+      history.pushState({ step: n }, "", here());
+      show(n);
+    }
+    window.addEventListener("popstate", e => {
+      if (e.state && typeof e.state.step === "number") show(e.state.step);
+    });
     const advance = (delay = 380) => setTimeout(() => go(state.step + 1), delay);
 
-    backBtn.onclick = () => go(state.step - 1);
+    backBtn.onclick = () => {
+      if (state.step === 0) return;
+      if (history.state && history.state.step === state.step) history.back();
+      else go(state.step - 1);
+    };
 
     function setCTA(label, enabled, onClick) {
       if (!label) { cta.hidden = true; return; }
@@ -606,7 +633,7 @@
 
     window.addEventListener("hashchange", () => {
       const j = /^#step-(\d+)$/.exec(location.hash);
-      if (j) { go(+j[1]); history.replaceState(null, "", location.pathname + location.search); }
+      if (j) { const n = clamp(+j[1]); history.replaceState({ step: n }, "", here()); show(n); }
     });
 
     render();
