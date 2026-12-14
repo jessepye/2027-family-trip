@@ -183,8 +183,9 @@
   <div class="footer-cta" id="cta" hidden><div class="inner"><button class="btn big" id="next" type="button">Next</button></div></div>
   <div id="confetti" aria-hidden="true"></div>
 
-  <script src="config.js"></script>
-  <script src="data.js"></script>
+  <!-- Bump ?v= when config.js or data.js changes, so phones don't keep an old copy. -->
+  <script src="config.js?v=3"></script>
+  <script src="data.js?v=3"></script>
   <script>
   (function () {
     const STORE = "2027-family-trip-v1";
@@ -304,12 +305,9 @@
       placesIntro: () => `
         <div class="kicker">Round two</div>
         <h1>Would you go? 🗺️</h1>
-        <p class="lead">Next you'll see ${PLACES.length} places. Swipe the photos (or tap ›) to see more of each one, then tap:</p>
-        <div class="card" style="text-align:left">
-          <p>😍 <b>Yes!</b> I'd be excited</p>
-          <p>🤔 <b>Maybe</b> could be fine</p>
-          <p style="margin:0">🙅 <b>Nah</b> not for me</p>
-        </div>
+        <p class="lead">Next you'll see <b>${PLACES.length} places</b>, one at a time.</p>
+        <p class="lead">📸 Swipe the photos, or tap the › arrow, to see more of each place.</p>
+        <p class="lead">👇 Then tap <b>Yes!</b>, <b>Maybe</b> or <b>Nah</b> at the bottom of each one.</p>
         <p class="lead">Go with your gut. We'll sort out the details later.</p>
       `,
 
