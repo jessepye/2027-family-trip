@@ -107,6 +107,25 @@
     .place .hero .name { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px; color: #fff;
       background: linear-gradient(transparent, rgba(0,0,0,.7)); font-family: "Fraunces", serif; font-weight: 800; font-size: clamp(1.4rem, 6vw, 2rem); line-height: 1.1; }
     .place .body { padding: 14px 16px 16px; }
+    .gallery { position: relative; background: #dfe7ea; }
+    .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .slides::-webkit-scrollbar { display: none; }
+    .slide { flex: 0 0 100%; scroll-snap-align: start; position: relative; aspect-ratio: 4 / 3; margin: 0; }
+    .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .slide figcaption { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); background: rgba(0,0,0,.62); color: #fff;
+      font-size: 15px; font-weight: 700; line-height: 1.25; padding: 6px 10px; border-radius: 10px; }
+    .gallery .count { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,.55); color: #fff; font-size: 13px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+    .gallery .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0;
+      background: rgba(255,255,255,.88); color: var(--ink); font-size: 24px; font-weight: 800; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.25); display: flex; align-items: center; justify-content: center; }
+    .gallery .arrow.prev { left: 8px; } .gallery .arrow.next { right: 8px; }
+    .gallery .arrow[hidden] { display: none; }
+    .dots { display: flex; justify-content: center; gap: 7px; padding: 10px 0 0; }
+    .dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+    .dots span.on { background: var(--brand); }
+    .place h2.pname { margin: 4px 0 6px; }
+    .prompt { background: #f4efe6; border-radius: 14px; padding: 10px 14px; margin-top: 12px; }
+    .prompt .q { font-size: 13px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    .prompt .a { font-family: "Fraunces", serif; font-weight: 700; font-size: 19px; line-height: 1.3; margin-top: 2px; }
     .votes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
     .vote { border: 2px solid var(--line); background: #fff; border-radius: 16px; padding: 12px 6px; font: inherit; font-weight: 800; font-size: 17px; cursor: pointer; min-height: 76px; color: var(--ink); }
     .vote .e { display: block; font-size: 30px; line-height: 1.1; }
@@ -254,7 +273,7 @@
         <div class="kicker">2027 family trip · help us pick!</div>
         <h1>Where should we go? 🧳</h1>
         <p class="lead">We're planning a week away together as a family. Tap through some pictures and tell us what sounds fun. There are no wrong answers!</p>
-        <p class="lead">⏱️ About 3 minutes. You can go back and change anything.</p>
+        <p class="lead">⏱️ About 5 minutes. You can go back and change anything.</p>
         <label for="name"><b>First, what's your name?</b></label>
         <div style="height:8px"></div>
         <input id="name" type="text" autocomplete="given-name" placeholder="Your name" value="${esc(state.name)}">
@@ -283,7 +302,7 @@
       placesIntro: () => `
         <div class="kicker">Round two</div>
         <h1>Would you go? 🗺️</h1>
-        <p class="lead">Next you'll see ${PLACES.length} places we've talked about. For each one, just tap:</p>
+        <p class="lead">Next you'll see ${PLACES.length} places. Swipe the photos (or tap ›) to see more of each one, then tap:</p>
         <div class="card" style="text-align:left">
           <p>😍 <b>Yes!</b> I'd be excited</p>
           <p>🤔 <b>Maybe</b> could be fine</p>
@@ -298,13 +317,21 @@
         return `
           <div class="kicker">Place ${i + 1} of ${PLACES.length}</div>
           <div class="place">
-            <div class="hero"><img src="${imgUrl(PHOTOS[place.photo].file)}" alt="${esc(place.name)}"><div class="name">${esc(place.name)}</div></div>
+            <div class="gallery">
+              <div class="slides">${place.photos.map(([k, cap], n) => `<figure class="slide"><img src="${imgUrl(PHOTOS[k].file)}" alt="${esc(cap)}"><figcaption>${esc(cap)}</figcaption></figure>`).join("")}</div>
+              <span class="count">1 / ${place.photos.length}</span>
+              <button type="button" class="arrow prev" aria-label="Previous photo" hidden>‹</button>
+              <button type="button" class="arrow next" aria-label="Next photo">›</button>
+            </div>
+            <div class="dots">${place.photos.map((_, n) => `<span class="${n ? "" : "on"}"></span>`).join("")}</div>
             <div class="body">
+              <h2 class="pname">${esc(place.name)}</h2>
               <div>${esc(place.blurb)}</div>
+              <div class="prompt"><div class="q">Perfect day here</div><div class="a">${esc(place.day)}</div></div>
               <div class="votes">${btn("yes", "😍", "Yes!")}${btn("maybe", "🤔", "Maybe")}${btn("nah", "🙅", "Nah")}</div>
             </div>
           </div>
-          ${credit(place.photo)}
+          <div class="credit">📷 ${place.photos.map(([k]) => { const p = PHOTOS[k]; return `<a href="${pageUrl(p.file)}" target="_blank" rel="noopener">${esc(p.by)}</a> (<a href="${LICENSES[p.license]}" target="_blank" rel="noopener">${esc(p.license)}</a>)`; }).join(" · ")}</div>
         `;
       },
 
@@ -403,6 +430,20 @@
       },
       placesIntro: () => setCTA("Show me the places →", true),
       place: ({ place }) => {
+        const track = app.querySelector(".slides"), dots = app.querySelectorAll(".dots span");
+        const prev = app.querySelector(".arrow.prev"), next = app.querySelector(".arrow.next"), count = app.querySelector(".gallery .count");
+        const total = place.photos.length;
+        const at = () => Math.round(track.scrollLeft / track.clientWidth);
+        const sync = () => {
+          const n = at();
+          dots.forEach((d, j) => d.classList.toggle("on", j === n));
+          count.textContent = (n + 1) + " / " + total;
+          prev.hidden = n === 0; next.hidden = n >= total - 1;
+        };
+        track.addEventListener("scroll", sync, { passive: true });
+        prev.onclick = () => track.scrollTo({ left: (at() - 1) * track.clientWidth, behavior: "smooth" });
+        next.onclick = () => track.scrollTo({ left: (at() + 1) * track.clientWidth, behavior: "smooth" });
+        if (total < 2) { next.hidden = true; count.hidden = true; }
         app.querySelectorAll("[data-vote]").forEach(b => b.onclick = () => {
           state.places[place.id] = b.dataset.vote; save();
           app.querySelectorAll("[data-vote]").forEach(x => x.classList.toggle("picked", x === b));
