@@ -190,7 +190,7 @@ const PLACES = [
     photos: [["whitecrest", "White Crest Beach in Wellfleet"], ["nauset", "Nauset Light in Eastham"], ["provincetown", "Provincetown from the Pilgrim Monument"]] },
   { id: "keys", name: "Florida Keys", blurb: "Warm turquoise water, island hopping by car, sunsets in Key West.",
     day: "Beach time at Bahia Honda, the drive down to Key West, sunset by the water.",
-    photos: [["bahiahonda", "The beach at Bahia Honda State Park"], ["overseas", "The Overseas Highway between the islands"], ["southernmost", "The Southernmost Point buoy in Key West"]] }
+    photos: [["bahiahonda", "The beach at Bahia Honda State Park"], ["overseas", "Bridges of the Overseas Highway, the road that links the islands"], ["southernmost", "The Southernmost Point buoy in Key West"]] }
 ];
 PLACES.forEach(pl => { pl.photo = pl.photos[0][0]; });
 
