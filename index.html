@@ -609,6 +609,13 @@
         box.innerHTML = `<p class="lead">Couldn't load everyone's picks just now.</p>`; return;
       }
       const people = r.people || [];
+      // Hold the lists back until a few people have answered, so it isn't just your own picks.
+      const UNLOCK_AT = 3;
+      if (people.length < UNLOCK_AT) {
+        box.innerHTML = `<div class="card"><b>You're one of the first! 🙌</b>
+          <p class="note">${people.length} ${people.length === 1 ? "person has" : "people have"} answered so far. Open this link again later to see everyone's picks.</p></div>`;
+        return;
+      }
       const VAL = { "Yes!": "yes", "Maybe": "maybe", "Nah": "nah" };
       const tally = PLACES.map(pl => {
         const t = { pl, yes: 0, maybe: 0 };

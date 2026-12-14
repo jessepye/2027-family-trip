@@ -27,7 +27,7 @@ If someone sends twice, the later row is their latest answers.
 
 ## Results page
 
-After someone sends their answers, the last screen shows everyone's picks so far: the family's top
+After someone sends their answers (once at least 3 people have), the last screen shows everyone's picks so far: the family's top
 places with Yes/Maybe counts, and each person's travel personality and top 3. It's read from the same
 Apps Script, so it works as soon as the Sheet is connected. People only see it after they send, so
 their own votes aren't swayed. The "Anything else" notes stay in the Sheet and never show there.
