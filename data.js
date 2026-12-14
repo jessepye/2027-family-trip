@@ -90,7 +90,13 @@ const PHOTOS = {
   opry: P("Opry-house, Nashville.jpg", "Adam mcmaster", "Public domain"),
   hatteras: P("Cape hatteras lighthouse img 0529.jpg", "Henryhartley", "CC BY-SA 3.0"),
   jockeys: P("JockeysRidge.wmg.jpg", "Pytheas", "CC BY-SA 3.0"),
-  wright: P("On this hill.jpg", "Kevin A Pierce", "CC BY-SA 4.0")
+  wright: P("On this hill.jpg", "Kevin A Pierce", "CC BY-SA 4.0"),
+  whitecrest: P("White Crest Beach Wellfleet.jpg", "Matt H. Wade", "CC BY-SA 3.0"),
+  nauset: P("Nauset Light, Eastham, MA, Cape Cod.jpg", "Peter K Burian", "CC BY-SA 4.0"),
+  provincetown: P("View of Provincetown from Pilgrim Monument looking east, MA, USA - Sept, 2013.jpg", "WestportWiki", "CC BY-SA 3.0"),
+  bahiahonda: P("Bahia Honda State Park (9189349800).jpg", "KimonBerlin", "CC BY-SA 2.0"),
+  overseas: P("U.S. Route 1, Florida Keys.jpg", "Shanbin Zhao", "CC BY-SA 3.0"),
+  southernmost: P("Southernmost point buoy, NE view.jpg", "Radomianin", "CC BY-SA 4.0")
 };
 
 // This-or-that questions. Each side is a photo or an emoji card.
@@ -178,7 +184,13 @@ const PLACES = [
     photos: [["broadway", "Broadway's neon lights and music bars"], ["ryman", "The Ryman Auditorium"], ["opry", "The Grand Ole Opry House"]] },
   { id: "outerbanks", name: "Outer Banks, North Carolina", blurb: "Long quiet beaches, lighthouses, and where the Wright Brothers first flew.",
     day: "A beach-house morning, flying kites on the big dunes, a lighthouse at sunset.",
-    photos: [["hatteras", "Cape Hatteras Lighthouse"], ["jockeys", "Jockey's Ridge, giant sand dunes"], ["wright", "The Wright Brothers memorial at Kill Devil Hills"]] }
+    photos: [["hatteras", "Cape Hatteras Lighthouse"], ["jockeys", "Jockey's Ridge, giant sand dunes"], ["wright", "The Wright Brothers memorial at Kill Devil Hills"]] },
+  { id: "capecod", name: "Cape Cod, Massachusetts", blurb: "Big sandy beaches, lighthouses, clam shacks and little New England towns.",
+    day: "Morning at the beach, fried clams for lunch, ice cream in Provincetown.",
+    photos: [["whitecrest", "White Crest Beach in Wellfleet"], ["nauset", "Nauset Light in Eastham"], ["provincetown", "Provincetown from the Pilgrim Monument"]] },
+  { id: "keys", name: "Florida Keys", blurb: "Warm turquoise water, island hopping by car, sunsets in Key West.",
+    day: "Beach time at Bahia Honda, the drive down to Key West, sunset by the water.",
+    photos: [["bahiahonda", "The beach at Bahia Honda State Park"], ["overseas", "The Overseas Highway between the islands"], ["southernmost", "The Southernmost Point buoy in Key West"]] }
 ];
 PLACES.forEach(pl => { pl.photo = pl.photos[0][0]; });
 
