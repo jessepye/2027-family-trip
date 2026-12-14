@@ -63,6 +63,6 @@ Then open http://localhost:8000/ on your computer. To try it on your phone, use 
 
 Things worth checking:
 - Go through it once start to finish on a phone, including Back and "Change my answers".
-- Add `#step-33` to the address to jump straight to a screen (33 is the top-3 ranking, 38 is the result).
+- Add `#step-30` to the address to jump straight to a screen (30 is the top-3 ranking, 35 is the result).
 - Once the Sheet is set up, paste the `/exec` URL into `config.js` locally and submit a test answer. A row should appear in the Sheet within a few seconds. Delete the test row before you send the link out.
 - Answers in progress are kept in the browser. To start over, clear site data or use a private window.
